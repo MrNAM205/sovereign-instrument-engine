@@ -2,21 +2,21 @@
 import React, { useState, useContext } from 'react';
 import ReactMarkdown from 'react-markdown';
 import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
+
 import { LogContext } from './LogContext';
 import { JurisdictionContext } from './JurisdictionContext';
 import { jsPDF } from "jspdf";
 import { AgentContext } from './AgentContext';
 
 const UploadIcon: React.FC = () => (
-    <svg className="w-8 h-8 mb-4 text-slate-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+    <svg className="w-8 h-8 mb-4 text-text-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
         <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
     </svg>
 );
 
 const LoadingSpinner: React.FC = () => (
     <div className="flex justify-center items-center p-8">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-slate-700"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
     </div>
 );
 
@@ -275,7 +275,6 @@ const CreditDispute: React.FC = () => {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                // No file needed, we use the existing affidavit text
                 analysis: affidavit, // Sending original affidavit as context
                 prompt: prompt,
             }),
@@ -402,7 +401,7 @@ const CreditDispute: React.FC = () => {
                 doc.setFont("Times", "Bold");
                 doc.text("Analysis Summary", 20, y);
                 y += 10;
-                doc.setFont("Times", "Normal
+                doc.setFont("Times", "Normal");
                 doc.setFontSize(10);
                 const analysisLines = doc.splitTextToSize(analysis, 170);
                 doc.text(analysisLines, 20, y);
@@ -471,22 +470,22 @@ const CreditDispute: React.FC = () => {
 
 
   return (
-    <div className="bg-white/50 border border-slate-200 p-6 rounded-lg shadow-sm space-y-6">
+    <div className="bg-primary/50 border border-primary p-6 rounded-lg shadow-sm space-y-6">
       <div>
         <label htmlFor="file-upload" className="cursor-pointer">
-          <div className="flex flex-col items-center justify-center w-full h-48 border-2 border-slate-300 border-dashed rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors">
+          <div className="flex flex-col items-center justify-center w-full h-48 border-2 border-primary border-dashed rounded-lg bg-bg-color hover:bg-primary transition-colors">
             <UploadIcon />
-            <p className="mb-2 text-sm text-slate-500"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-            <p className="text-xs text-slate-500">Upload your credit report (.txt or .pdf)</p>
+            <p className="mb-2 text-sm text-text-color"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+            <p className="text-xs text-text-color">Upload your credit report (.txt or .pdf)</p>
           </div>
         </label>
         <input id="file-upload" name="file-upload" type="file" className="sr-only" onChange={handleFileChange} accept=".txt,.pdf" />
       </div>
 
       {file && (
-        <div className="text-center p-3 bg-slate-100 border border-slate-200 rounded-lg">
-           <p className="text-sm text-slate-800 font-semibold">{file.name}</p>
-           <p className="text-xs text-slate-500">
+        <div className="text-center p-3 bg-bg-color border border-primary rounded-lg">
+           <p className="text-sm text-text-color font-semibold">{file.name}</p>
+           <p className="text-xs text-text-color">
                Type: {file.type} | Size: {(file.size / 1024).toFixed(2)} KB
            </p>
         </div>
@@ -496,17 +495,17 @@ const CreditDispute: React.FC = () => {
         <button
           onClick={handleAnalyze}
           disabled={!file || isLoading}
-          className="bg-[#1E2A3A] text-white font-bold py-3 px-8 rounded-lg hover:bg-[#3c5472] transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed w-full sm:w-auto"
+          className="bg-primary text-white font-bold py-3 px-8 rounded-lg hover:bg-secondary transition-colors disabled:bg-primary disabled:cursor-not-allowed w-full sm:w-auto"
         >
           {isLoading ? 'Analyzing...' : 'Analyze Credit Report'}
         </button>
       </div>
 
       {isLoading && <LoadingSpinner />}
-      {error && <div className="p-4 text-center text-red-700 bg-red-100 border border-red-300 rounded-lg">{error}</div>}
+      {error && <div className="p-4 text-center text-red-300 bg-red-900 border border-red-700 rounded-lg">{error}</div>}
       
       {analysis && (
-        <div className="p-6 bg-white border border-slate-200 rounded-lg prose prose-slate max-w-none">
+        <div className="p-6 bg-bg-color border border-primary rounded-lg prose prose-invert max-w-none">
            <h3 className="text-xl font-bold mb-4">Analysis Results</h3>
            <ReactMarkdown>{analysis}</ReactMarkdown>
            
@@ -514,7 +513,7 @@ const CreditDispute: React.FC = () => {
                 <button
                     onClick={handleGenerateAffidavit}
                     disabled={isGeneratingAffidavit}
-                    className="bg-green-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-green-800 transition-colors disabled:bg-slate-400 disabled:cursor-not-allowed w-full sm:w-auto"
+                    className="bg-secondary text-white font-bold py-3 px-8 rounded-lg hover:bg-secondary transition-colors disabled:bg-primary disabled:cursor-not-allowed w-full sm:w-auto"
                 >
                     {isGeneratingAffidavit ? 'Generating...' : 'Generate Dispute Affidavit'}
                 </button>
@@ -525,14 +524,14 @@ const CreditDispute: React.FC = () => {
       {isGeneratingAffidavit && <LoadingSpinner />}
 
       {affidavit && (
-          <div className="p-6 bg-white border border-slate-200 rounded-lg space-y-4">
+          <div className="p-6 bg-bg-color border border-primary rounded-lg space-y-4">
               <div className="flex justify-between items-center">
                 <h3 className="text-xl font-bold">Generated Dispute Affidavit</h3>
                 <div className="flex items-center">
                     <span className="text-sm mr-2">Manual Edit</span>
                     <label className="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" checked={manualEdit} onChange={() => setManualEdit(!manualEdit)} className="sr-only peer" />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        <div className="w-11 h-6 bg-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-accent after:border-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
                     </label>
                 </div>
               </div>
@@ -542,19 +541,19 @@ const CreditDispute: React.FC = () => {
               ) : (
                 <textarea
                     readOnly
-                    className="w-full h-96 p-3 font-mono text-sm bg-slate-50 border border-slate-300 rounded-md"
+                    className="w-full h-96 p-3 font-mono text-sm bg-bg-color border border-primary rounded-md"
                     value={affidavit}
                 />
               )}
 
-              <div className="flex justify-center items-center space-x-4 mt-4 p-4 bg-slate-50 rounded-lg border border-slate-200">
+              <div className="flex justify-center items-center space-x-4 mt-4 p-4 bg-bg-color rounded-lg border border-primary">
                   <div>
-                      <label htmlFor="export-format" className="block text-sm font-medium text-slate-700">Export Format</label>
+                      <label htmlFor="export-format" className="block text-sm font-medium text-text-color">Export Format</label>
                       <select
                           id="export-format"
                           value={exportFormat}
                           onChange={(e) => setExportFormat(e.target.value as '.txt' | '.pdf')}
-                          className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"
+                          className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-primary focus:outline-none focus:ring-accent focus:border-accent sm:text-sm rounded-md"
                       >
                           <option value=".txt">.txt</option>
                           <option value=".pdf">.pdf</option>
@@ -566,9 +565,9 @@ const CreditDispute: React.FC = () => {
                           type="checkbox"
                           checked={includeExtras}
                           onChange={(e) => setIncludeExtras(e.target.checked)}
-                          className="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                          className="h-4 w-4 text-accent border-primary rounded focus:ring-accent"
                       />
-                      <label htmlFor="include-extras" className="ml-2 block text-sm text-slate-900">
+                      <label htmlFor="include-extras" className="ml-2 block text-text-color">
                           Include Analysis & Commentary
                       </label>
                   </div>
@@ -577,13 +576,13 @@ const CreditDispute: React.FC = () => {
               <div className="text-center space-x-4">
                 <button
                     onClick={copyToClipboard}
-                    className="bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors"
+                    className="bg-accent text-white font-bold py-2 px-6 rounded-lg hover:bg-accent transition-colors"
                 >
                     Copy to Clipboard
                 </button>
                 <button
                     onClick={downloadAffidavit}
-                    className="bg-gray-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-700 transition-colors"
+                    className="bg-primary text-white font-bold py-2 px-6 rounded-lg hover:bg-primary transition-colors"
                 >
                     Download Affidavit
                 </button>
@@ -592,49 +591,49 @@ const CreditDispute: React.FC = () => {
       )}
 
       {affidavit && !isGeneratingAffidavit && (
-        <div className="p-6 bg-white border border-slate-200 rounded-lg space-y-4 mt-6">
+        <div className="p-6 bg-bg-color border border-primary rounded-lg space-y-4 mt-6">
             <h3 className="text-xl font-bold">Escalation Protocols</h3>
-            <p className="text-sm text-slate-600">If your initial affidavit is ignored or rejected, you can escalate your claim. Select the appropriate response based on the creditor's action (or inaction).</p>
+            <p className="text-sm text-text-color">If your initial affidavit is ignored or rejected, you can escalate your claim. Select the appropriate response based on the creditor's action (or inaction).</p>
             <div className="flex items-center space-x-4 pt-2">
                 <button
                     onClick={() => handleGenerateEscalation('Notice of Fault')}
-                    className="bg-amber-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-amber-700 transition-colors"
+                    className="bg-secondary text-white font-bold py-2 px-6 rounded-lg hover:bg-secondary transition-colors"
                 >
                     Generate Notice of Fault
                 </button>
-                <p className="text-xs text-slate-500">Use if creditor fails to rebut your affidavit point-for-point.</p>
+                <p className="text-xs text-text-color">Use if creditor fails to rebut your affidavit point-for-point.</p>
             </div>
              <div className="flex items-center space-x-4 pt-2">
                 <button
                     onClick={() => handleGenerateEscalation('Notice of Default')}
-                    className="bg-red-700 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-800 transition-colors"
+                    className="bg-red-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-600 transition-colors"
                 >
                     Generate Notice of Default
                 </button>
-                <p className="text-xs text-slate-500">Use if creditor fails to respond within the specified time frame.</p>
+                <p className="text-xs text-text-color">Use if creditor fails to respond within the specified time frame.</p>
             </div>
         </div>
       )}
 
       {escalationDoc && (
-          <div className="p-6 bg-white border border-slate-200 rounded-lg space-y-4 mt-6">
+          <div className="p-6 bg-bg-color border border-primary rounded-lg space-y-4 mt-6">
               <h3 className="text-xl font-bold">Generated Escalation Document</h3>
               <textarea
                   readOnly
-                  className="w-full h-96 p-3 font-mono text-sm bg-slate-50 border border-slate-300 rounded-md"
+                  className="w-full h-96 p-3 font-mono text-sm bg-bg-color border border-primary rounded-md"
                   value={escalationDoc}
               />
           </div>
       )}
 
       {escalationDoc && (
-        <div className="p-6 bg-white border border-slate-200 rounded-lg space-y-4 mt-6">
+        <div className="p-6 bg-bg-color border border-primary rounded-lg space-y-4 mt-6">
             <h3 className="text-xl font-bold">Final Ascent: Sovereign Seal</h3>
-            <p className="text-sm text-slate-600">Generate a final affidavit to affirm your authorship and seal the remedy process.</p>
+            <p className="text-sm text-text-color">Generate a final affidavit to affirm your authorship and seal the remedy process.</p>
             <div className="flex items-center space-x-4 pt-2">
                 <button
                     onClick={handleGenerateCompletionAffidavit}
-                    className="bg-indigo-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors"
+                    className="bg-accent text-white font-bold py-2 px-6 rounded-lg hover:bg-accent transition-colors"
                 >
                     Generate Affidavit of Completion
                 </button>
@@ -643,11 +642,11 @@ const CreditDispute: React.FC = () => {
       )}
 
       {completionAffidavit && (
-            <div className="p-6 bg-white border border-slate-200 rounded-lg space-y-4 mt-6">
+            <div className="p-6 bg-bg-color border border-primary rounded-lg space-y-4 mt-6">
                 <h3 className="text-xl font-bold">Affidavit of Completion</h3>
                 <textarea
                     readOnly
-                    className="w-full h-96 p-3 font-mono text-sm bg-slate-50 border border-slate-300 rounded-md"
+                    className="w-full h-96 p-3 font-mono text-sm bg-bg-color border border-primary rounded-md"
                     value={completionAffidavit}
                 />
             </div>

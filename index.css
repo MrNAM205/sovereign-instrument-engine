@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { /* Light Theme (Default) */
+    --primary-color: #4A5568;
+    --secondary-color: #2D3748;
+    --accent-color: #EDF2F7;
+    --text-color: #2D3748;
+    --bg-color: #FFFFFF;
+    --card-bg-color: #F7FAFC;
+    --card-border-color: #E2E8F0;
+
+    /* Jurisdictional Colors - Light Theme */
+    --commerce-color: #3182CE; /* Blue */
+    --equity-color: #B7791F; /* Gold */
+    --trust-color: #38A169; /* Emerald */
+  }
+
+  [data-theme='dark'] {
+    --primary-color: #6B46C1;
+    --secondary-color: #805AD5;
+    --accent-color: #2D3748;
+    --text-color: #E2E8F0;
+    --bg-color: #1A202C;
+    --card-bg-color: #2D3748;
+    --card-border-color: #4A5568;
+
+    /* Jurisdictional Colors - Dark Theme */
+    --commerce-color: #63B3ED; /* Lighter Blue */
+    --equity-color: #ECC94B; /* Lighter Gold */
+    --trust-color: #68D391; /* Lighter Emerald */
+  }
+
+  [data-theme='sovereign'] {
+    --primary-color: #B7791F; /* Gold */
+    --secondary-color: #9F7AEA; /* Purple for contrast */
+    --accent-color: #FFF8DC; /* Creamy background */
+    --text-color: #5A3B1A; /* Dark brown */
+    --bg-color: #FCF5E5; /* Light parchment */
+    --card-bg-color: #FFFACD; /* Lighter parchment */
+    --card-border-color: #B7791F; /* Gold border */
+
+    /* Jurisdictional Colors - Sovereign Theme */
+    --commerce-color: #2B6CB0; /* Deeper Blue */
+    --equity-color: #975A16; /* Deeper Gold */
+    --trust-color: #2F855A; /* Deeper Emerald */
+  }
+
+  body {
+    @apply bg-[var(--bg-color)] text-[var(--text-color)] font-sans;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Apply theme variables to existing components */
+  .min-h-screen.bg-bg-color.text-text-color.font-sans.p-4.sm\:p-8.md\:p-12 {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+
+  .bg-primary {
+    background-color: var(--primary-color);
+  }
+
+  .border-slate-200 {
+    border-color: var(--card-border-color);
+  }
+
+  .bg-white\/50 {
+    background-color: var(--card-bg-color);
+  }
+
+  .text-center.py-8 {
+    background-color: var(--bg-color);
+  }
+
+  .p-3.border.border-slate-300.rounded-lg.shadow-sm.focus\:ring-2.focus\:ring-slate-400.focus\:outline-none.transition-shadow {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    border-color: var(--card-border-color);
+  }
+
+  .bg-primary.text-white.font-bold.py-3.px-6.rounded-lg.hover\:bg-\[\#3c5472\].transition-colors.w-full.sm\:w-auto {
+    background-color: var(--primary-color);
+  }
+
+  .theme-toggle select {
+    background-color: var(--card-bg-color);
+    color: var(--text-color);
+    border-color: var(--card-border-color);
+  }
+
+  .theme-toggle label {
+    color: var(--text-color);
+  }
+
+  /* Specific styles for sovereign theme */
+  [data-theme='sovereign'] body {
+    font-family: 'Merriweather', serif; /* Example of font change */
+  }
+
+  [data-theme='sovereign'] .text-center.py-8 h1 {
+    color: var(--primary-color);
+  }
+
+  [data-theme='sovereign'] .bg-white\/50 {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), inset 0 0 10px rgba(183, 121, 31, 0.5); /* Inner glow */
+  }
+
+  [data-theme='sovereign'] .border {
+    border-width: 2px;
+  }
+
+  [data-theme='sovereign'] .list-disc li::marker {
+    color: var(--primary-color);
+  }
+
+  [data-theme='sovereign'] .bg-primary {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+  }
+
+  [data-theme='sovereign'] .hover\:bg-\[\#3c5472\]:hover {
+    background-color: var(--secondary-color);
+  }
+
+  /* Jurisdictional Selector Styling */
+  .jurisdiction-commerce {
+    border-color: var(--commerce-color) !important;
+    color: var(--commerce-color) !important;
+  }
+  .jurisdiction-commerce:focus {
+    ring-color: var(--commerce-color) !important;
+  }
+
+  .jurisdiction-equity {
+    border-color: var(--equity-color) !important;
+    color: var(--equity-color) !important;
+  }
+  .jurisdiction-equity:focus {
+    ring-color: var(--equity-color) !important;
+  }
+
+  .jurisdiction-trust {
+    border-color: var(--trust-color) !important;
+    color: var(--trust-color) !important;
+  }
+  .jurisdiction-trust:focus {
+    ring-color: var(--trust-color) !important;
+  }
+
+  /* Add Merriweather font for sovereign theme */
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap');
+
+  /* Keyframes for fade-in animation */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

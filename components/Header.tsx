@@ -1,9 +1,13 @@
 
 import React from 'react';
+import ThemeToggle from './ThemeToggle';
 
 const Header: React.FC = () => {
   return (
-    <header className="text-center py-8">
+    <header className="text-center py-8 relative">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <h1 className="font-bold text-4xl sm:text-5xl md:text-6xl tracking-wide uppercase">
         Sovereign Instrument
         <br />
@@ -21,7 +25,7 @@ const Header: React.FC = () => {
           />
           <button
             onClick={() => alert('Parsing functionality to be implemented.')}
-            className="bg-[#1E2A3A] text-white font-bold py-3 px-6 rounded-lg hover:bg-[#3c5472] transition-colors w-full sm:w-auto"
+            className="bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-[#3c5472] transition-colors w-full sm:w-auto"
           >
             Parse Instrument
           </button>

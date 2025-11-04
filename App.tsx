@@ -1,9 +1,11 @@
 
+import 'react-quill/dist/quill.snow.css';
+
 import React from 'react';
 import Header from './components/Header';
 import Section from './components/Section';
-import ModuleCard from './components/ModuleCard';
-import FlowDiagram from './components/FlowDiagram';
+import ActionCard from './components/ActionCard';
+import RemedyStepper from './components/RemedyStepper';
 import Footer from './components/Footer';
 import CreditDispute from './components/CreditDispute';
 import { LogProvider } from './components/LogContext';
@@ -23,16 +25,19 @@ const coreModules = [
   { name: 'CommentaryOverlay', description: 'Integrates teachings from Brandon and David to guide AI reflection and user education' },
 ];
 
+import { ThemeProvider } from './components/ThemeContext';
+
 const App: React.FC = () => {
   return (
-    <JurisdictionProvider>
-      <AgentProvider>
-        <LogProvider>
-            <div className="min-h-screen text-[#1E2A3A] font-sans p-4 sm:p-8 md:p-12">
-            <main className="max-w-5xl mx-auto space-y-16">
-                <Header />
+    <ThemeProvider>
+      <JurisdictionProvider>
+        <AgentProvider>
+          <LogProvider>
+              <div className="min-h-screen bg-bg-color text-text-color font-sans p-4 sm:p-8 md:p-12">
+              <main className="max-w-5xl mx-auto space-y-16">
+                  <Header />
 
-                <Section title="Guidance">
+                <Section title="Guidance" collapsible>
                   <SovereignAgent />
                 </Section>
 
@@ -61,7 +66,15 @@ const App: React.FC = () => {
                 <Section title="Core Modules">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {coreModules.map((module, index) => (
-                    <ModuleCard key={index} name={module.name} description={module.description} />
+                    <ActionCard 
+                        key={index} 
+                        title={module.name} 
+                        summary={module.description} 
+                        actions={[
+                            { label: "View", onClick: () => alert(`Viewing ${module.name}`) },
+                            { label: "Configure", onClick: () => alert(`Configuring ${module.name}`) }
+                        ]} 
+                    />
                     ))}
                 </div>
                 </Section>
@@ -92,7 +105,7 @@ const App: React.FC = () => {
                 </div>
 
                 <Section title="System Flow">
-                    <FlowDiagram />
+                    <RemedyStepper />
                 </Section>
 
                 <Section title="Sovereign Cockpit: Jurisdictional Router">
@@ -116,6 +129,7 @@ const App: React.FC = () => {
         </LogProvider>
       </AgentProvider>
     </JurisdictionProvider>
+    </ThemeProvider>
   );
 };
 
