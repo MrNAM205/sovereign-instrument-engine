@@ -26,6 +26,7 @@ const coreModules = [
 ];
 
 import { ThemeProvider } from './components/ThemeContext';
+import CreditDisputeProvider from './components/credit-dispute/CreditDisputeProvider';
 
 const App: React.FC = () => {
   return (
@@ -33,6 +34,7 @@ const App: React.FC = () => {
       <JurisdictionProvider>
         <AgentProvider>
           <LogProvider>
+            <CreditDisputeProvider>
               <div className="min-h-screen bg-bg-color text-text-color font-sans p-4 sm:p-8 md:p-12">
               <main className="max-w-5xl mx-auto space-y-16">
                   <Header />
@@ -126,6 +128,7 @@ const App: React.FC = () => {
                 <Footer />
             </main>
             </div>
+            </CreditDisputeProvider>
         </LogProvider>
       </AgentProvider>
     </JurisdictionProvider>
